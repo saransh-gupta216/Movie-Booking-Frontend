@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router-dom";
+import {  useParams, useSearchParams } from "react-router-dom";
 import Button from "../componets/button";
 import { useState } from "react";
 
@@ -6,6 +6,7 @@ import { useState } from "react";
 function BookingPage() {  
     const [params,setSeachParams]= useSearchParams()
     const [isMovieBooked,setMovieBooked]=useState(false)
+    
     
     async function handleSubmit(e){        
         // Prevent Defualt Behaviour 
