@@ -1,4 +1,24 @@
 const LoginPage = () => {
+  async function handleSubmit(e){
+    e.preventDefault ()
+    const formdata = new FormData(e.currentTarget)
+    const email = formdata.get("email")
+    const password = formdata.get("password")
+    console.log(email,password);
+    
+    const response = await fetch("http://localhost:3000/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    })
+    const responseData = await response.json()
+    localStorage.setItem("token", responseData.user.token)
+    location.replace("/")
+    
+  }
+
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-blue-400 " >
   
@@ -21,13 +41,16 @@ const LoginPage = () => {
           
           <div className="flex items-center border-b-2 border-white/70 mb-8">
             <span className="text-white text-2xl mr-5"> </span>
-  
+        
+
+             <form onSubmit={handleSubmit}>
             <input
               type="email"
               placeholder="Email ID"
+              name="email"
               className="w-full bg-transparent outline-none text-white placeholder-white text-xl py-2"
             />
-          </div>
+         
   
           
           <div className="flex items-center border-b-2 border-white/70 mb-10">
@@ -36,6 +59,7 @@ const LoginPage = () => {
             <input
               type="password"
               placeholder="Password"
+              name="password"
               className="w-full bg-transparent outline-none text-white placeholder-white text-xl py-2"
             />
           </div>
@@ -57,15 +81,20 @@ const LoginPage = () => {
   
           </div>
   
+      
+      
           
-          <button
-            className="w-full py-5 bg-blue-900 text-white text-lg tracking-[3px] hover:bg-blue-950 transition"
-          >
+          <button type="Submit" className="w-full py-5 bg-blue-900 text-white text-lg tracking-[3px] hover:bg-blue-950 transition">
             LOGIN
           </button>
+          </form>
+         
   
         </div>
+         
       </div>
-    );
-  };
+     </div>
+    )
+}
+  
 export default LoginPage;
