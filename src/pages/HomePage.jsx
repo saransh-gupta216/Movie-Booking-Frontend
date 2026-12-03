@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Banner from "../components/banner";
+import Banner from "../components/Banner";
 import LogoutButton from "../components/LogoutButton";
 
 function HomePage() {
