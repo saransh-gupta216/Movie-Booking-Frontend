@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
+import PaymentComponent from "../componets/PaymentComponet";
 
 
 function BookingPage() {
@@ -9,6 +10,10 @@ function BookingPage() {
     async function handleSubmit(e) {
         e.preventDefault();
         console.log("BOOK BUTTON CLICKED")
+        if(selectedSeats.length==0){
+            alert("Please select seats");
+            return;
+        }
 
         const form = new FormData(e.currentTarget)
         // 👇 YE NAYI LINE ADD KI — localStorage se token nikala
@@ -158,6 +163,7 @@ function BookingPage() {
                     <button type="submit" className="text-blue-700 ">
                         Book Now
                     </button>
+                    <PaymentComponent/>
 
                 </form>
                 

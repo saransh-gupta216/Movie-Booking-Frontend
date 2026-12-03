@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Banner from "../componets/banner";
-import LogoutButton from "../componets/logoutButton";
+import LogoutButton from "../components/LogoutButton";
 
 function HomePage() {
     const [movies2, setMovies2] = useState([])
