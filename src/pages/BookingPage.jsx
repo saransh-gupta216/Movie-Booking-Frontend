@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
-import PaymentComponent from "../componets/PaymentComponet";
+import PaymentComponent from "../components/Paymentcomponents";
 
 
 function BookingPage() {
