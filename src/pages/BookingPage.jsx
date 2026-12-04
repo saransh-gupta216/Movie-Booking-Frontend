@@ -50,7 +50,7 @@ function BookingPage() {
       currency: "INR",
       name: "Test Company",
       description: "Test Transaction",
-    //   order_id
+      order_id:data.razorpayOrder.id,
       handler: (response) => {
         console.log(response);
         alert("Payment Successful!");
