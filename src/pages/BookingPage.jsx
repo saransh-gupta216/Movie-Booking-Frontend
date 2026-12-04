@@ -19,7 +19,7 @@ function BookingPage() {
         // 👇 YE NAYI LINE ADD KI — localStorage se token nikala
         const token = localStorage.getItem("token")
         // Now pass data to backend via a API
-        const response = await fetch(import.meta.env.VITE_API_URL+"/tickets", {
+        const response = await fetch(import.meta.env.VITE_API_URL+"/ticket/create-order", {
             method: "POST",
             headers: {
                 'Content-Type': "application/json",
@@ -39,10 +39,35 @@ function BookingPage() {
 
             })
         })
+        const data =await response.json()
+        console.log(data);
+        
         console.log("Response Status:", response.status);
         if (response.ok) {
-            setMovieBooked(true);
-            alert("Your movie is booked successfully!");
+              const options = {
+      key: "rzp_test_U6h0mxNYDnlHBI",
+      amount: 50000, // Amount in paise
+      currency: "INR",
+      name: "Test Company",
+      description: "Test Transaction",
+    //   order_id
+      handler: (response) => {
+        console.log(response);
+        alert("Payment Successful!");
+      },
+      prefill: {
+        name: "John Doe",
+        email: "john.doe@example.com",
+        contact: "9999999999",
+      },
+      theme: {
+        color: "#F37254",
+      },
+    };
+
+    const razorpayInstance = new Razorpay(options);
+    razorpayInstance.open();
+           
         } else {
             const errorData = await response.json();
             console.log("Booking failed:", errorData);
