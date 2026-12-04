@@ -16,7 +16,7 @@ function AdminPage() {
     useEffect(() => {
         const getMovies = async () => {
             try {
-                const res = await fetch("http://localhost:3000/movies");
+                const res = await fetch(`${import.meta.env.VITE_API_URL}/movies`);
                 const data = await res.json();
                 setMovies(data.movies);
             } catch (error) {
@@ -25,7 +25,7 @@ function AdminPage() {
         };
         const getUsers = async()=>{
             try{
-                const res = await fetch("http://localhost:3000/admin/users",{
+                const res = await fetch(`${import.meta.env.VITE_API_URL}/admin/users`,{
                     headers:{
                         "authorization":"Bearer "+localStorage.getItem("token")
                     }
@@ -39,7 +39,7 @@ function AdminPage() {
 
         const getbooking = async()=>{
                 try{
-                    const res = await fetch("http://localhost:3000/admin/booking",{
+                    const res = await fetch(`${import.meta.env.VITE_API_URL}/admin/booking`,{
                         headers:{
                             "authorization": "Bearer "+ localStorage.getItem("token")
                         }
@@ -55,7 +55,7 @@ function AdminPage() {
        
         const getDashboardStats = async () => {
             try {
-                const res = await fetch("http://localhost:3000/admin/dashboard",{
+                const res = await fetch(`${import.meta.env.VITE_API_URL}/admin/dashboard`,{
                     headers:{
                         "authorization":"Bearer "+localStorage.getItem("token")
                     }
@@ -75,7 +75,7 @@ function AdminPage() {
         
     }, []);
          const deleteUser = async(id)=>{
-               const response = await fetch("http://localhost:3000/admin/users/delete/"+id,{
+               const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/users/delete/`+id,{
                 method:"DELETE",
                 headers:{
                     "Authorization":"Bearer "+localStorage.getItem("token")

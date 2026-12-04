@@ -8,7 +8,7 @@ const MyBooking = ()=>{
         getBooking();
     }, [])
  async function getBooking(){
-            const response = await fetch("http://localhost:3000/tickets/",{
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/tickets/`,{
                 method:"GET",
                 headers:{
                     "Authorization":"Bearer "+localStorage.getItem("token")
