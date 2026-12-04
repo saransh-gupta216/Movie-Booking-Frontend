@@ -7,9 +7,9 @@ function HomePage() {
     const [movies2, setMovies2] = useState([])
 
     async function getMovies() {
-        const response = await fetch("http://localhost:3000/movies", {
-            method: "GET"
-        })
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/movies`, {
+    method: "GET"
+})
         if (response.ok) {
             const data = await response.json()
             setMovies2(data.movies)

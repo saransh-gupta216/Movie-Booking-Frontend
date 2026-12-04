@@ -27,7 +27,7 @@ function BookingPage() {
             },
             body: JSON.stringify({
                 name: form.get("name"),
-                email: form.get("email"),
+                email: form.get("email"),   
                 phone_number: form.get("phNo"),
                 no_of_tickets: form.get("noOfTickets"),
                 showDate: form.get("showDate"),
