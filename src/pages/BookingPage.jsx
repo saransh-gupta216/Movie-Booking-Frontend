@@ -19,7 +19,7 @@ function BookingPage() {
         // 👇 YE NAYI LINE ADD KI — localStorage se token nikala
         const token = localStorage.getItem("token")
         // Now pass data to backend via a API
-        const response = await fetch(import.meta.env.VITE_API_URL+"/ticket/create-order", {
+        const response = await fetch(import.meta.env.VITE_API_URL+"/tickets/create-order", {
             method: "POST",
             headers: {
                 'Content-Type': "application/json",
